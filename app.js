@@ -290,7 +290,7 @@ T.simular = () => {
   const q = S.q, P = S.d.pessoas, div = q.modo === 'dividir';
   return `${volta('Simular', 'inicio')}${seg([['dividir', 'Dividir contas'], ['comprar', 'Comprar algo']], q.modo, 'simular')}
   ${div ? `<p class="fraco" style="padding:0 4px">Teste quanto cada um pagaria. É só uma conta, não muda nada no app.</p>
-  <section class="card form"><div class="dois">${P.map((p, k) => `<label>Renda de ${h(p.nome)}<input data-q="g${k}" inputmode="decimal" placeholder="0" value="${h(q['g' + k])}"></label>`).join('')}</div><label>Total das contas<input class="gr" data-q="t" inputmode="decimal" placeholder="0" value="${h(q.t)}"></label></section>
+  <section class="card form"><div class="dois">${P.map((p, k) => `<label>Renda de ${h(p.nome)}<input data-q="g${k}" inputmode="decimal" placeholder="0" value="${h(q['g' + k])}"></label>`).join('')}</div><label>Total das contas da casa<input class="gr" data-q="t" inputmode="decimal" placeholder="0" value="${h(q.t)}"></label>${daCasa(mesCasa(S.mes)).length ? `<p class="fraco">Inclui ${h(daCasa(mesCasa(S.mes)).map((f) => f.nome.toLowerCase()).join(', '))}.</p>` : ''}</section>
   ${seg([['renda', 'Pela renda'], ['meio', 'Metade'], ['livre', 'Escolher']], q.div, 'qdiv')}
   ${q.div === 'livre' ? `<input type="range" data-q="pc" min="0" max="100" step="1" value="${q.pc}" aria-label="Parte de ${h(P[0].nome)} em porcentagem" style="--p:${q.pc}%;--a:${COR(P[0].cor, 0)};--b:${COR(P[1].cor, 1)}">` : ''}`
   : `<p class="fraco" style="padding:0 4px">Pensando em comprar algo? Digite o preço e veja se cabe no seu mês, já contando seus fixos, parcelas e limite.</p>
@@ -299,11 +299,12 @@ T.simular = () => {
 };
 function resSim() { return S.q.modo === 'dividir' ? resDividir() : resComprar(); }
 function resDividir() {
-  const q = S.q, P = S.d.pessoas, g = [num(q.g0), num(q.g1)], t = num(q.t), pc = q.div === 'meio' ? 50 : q.div === 'livre' ? Number(q.pc) : g[0] + g[1] ? g[0] / (g[0] + g[1]) * 100 : 50, a = r2(t * pc / 100), v = [a, r2(t - a)], c = daCasa(mesCasa(S.mes)), hj = PK.map((k) => soma(c, (f) => f[k]));
+  const q = S.q, P = S.d.pessoas, g = [num(q.g0), num(q.g1)], t = num(q.t), pc = q.div === 'meio' ? 50 : q.div === 'livre' ? Number(q.pc) : g[0] + g[1] ? g[0] / (g[0] + g[1]) * 100 : 50, a = r2(t * pc / 100), v = [a, r2(t - a)], mc = mesCasa(S.mes), c = daCasa(mc), hj = PK.map((k) => soma(c, (f) => f[k]));
+  const pes = P.map((p, k) => r2((k === eu() ? soma(fixosDe(k, mc), (f) => f[PK[k]]) : S.d.fixosOutro[mc] || 0) - hj[k] - soma(devolve(k, mc).filter((f) => f.tipo !== 'casa'), (f) => f.devolveValor)));
   if (!t) return '<p class="fraco" style="padding:0 4px">Digite o total das contas para ver a divisão.</p>';
   if (q.div === 'renda' && !(g[0] + g[1])) return '<p class="fraco" style="padding:0 4px">Digite a renda dos dois para dividir por ela.</p>';
   return `<div class="dois">${P.map((p, k) => `<section class="pessoa gde" style="background:${COR(p.cor, k)}"><span>${h(p.nome)} paga</span><b>${rs0(v[k])}</b><span>${Math.round(k ? 100 - pc : pc)}% das contas</span></section>`).join('')}</div>
-  <section class="card" style="margin-top:14px">${P.map((p, k) => lin('Sobra para ' + p.nome, g[k] ? rs0(g[k] - v[k]) : 'sem renda')).join('')}${hj[0] + hj[1] ? lin('Hoje vocês pagam', rs0(hj[0]) + ' e ' + rs0(hj[1])) : ''}</section>`;
+  <section class="card" style="margin-top:14px"><table><thead><tr><td></td>${P.map((p) => `<th scope="col">${h(p.nome)}</th>`).join('')}</tr></thead><tbody>${[['Renda', g], ['Paga da casa', v], ['Fixos e parcelas pessoais', pes], ['<b>Sobra</b>', g.map((x, k) => x - v[k] - pes[k])]].map(([t2, l], n) => `<tr><th scope="row">${t2}</th>${l.map((x) => `<td>${n === 3 ? `<b${x < 0 ? ' style="color:var(--alerta)"' : ''}>${rs0(x)}</b>` : rs0(x)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="fraco" style="margin-top:8px">Valores de ${mesMin(mc)}, antes dos gastos do dia a dia.${hj[0] + hj[1] ? ` Hoje, da casa, ${h(P[0].nome)} paga ${rs0(hj[0])} e ${h(P[1].nome)} paga ${rs0(hj[1])}.` : ''}</p></section>`;
 }
 function resComprar() {
   const i = eu(), v = num(S.q.v), n = Number(S.q.n || 1), par = r2(v / n), r = S.d.pessoas[i].renda, renda = r.sal + r.fixo, m0 = mesDe(hoje()), lim = limite(i); if (!v) return '';
