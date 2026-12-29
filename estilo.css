@@ -91,3 +91,15 @@ table{width:100%;border-collapse:collapse;font-size:16px}th{font-weight:500;text
 .duelo>button{height:204px}.duelo img{height:132px;top:14px}
 button{transition:transform .12s,opacity .12s}button:active{transform:scale(.97);opacity:.85}
 @media(prefers-reduced-motion:no-preference){@keyframes sobe{from{opacity:0;transform:translateY(8px)}}@keyframes folha{from{transform:translateY(60px);opacity:0}}#app.troca>*:not(nav):not(.folha){animation:sobe .2s ease-out}.folha.abre>div{animation:folha .22s ease-out}}
+
+
+
+.abas{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;flex:none}.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;min-height:44px;padding:0 17px;border-radius:99px;background:#1a1a1c;font-weight:600;font-size:15px;color:var(--sua)}.abas [aria-selected=true]{background:var(--tinta);color:var(--fundo)}
+.pizza{position:relative;width:min(230px,70vw);margin:4px auto 12px}.pizza svg{display:block;width:100%}.pizza>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.pizza b{font-size:33px;letter-spacing:-.035em;line-height:1.1}
+.euTopo{display:grid;grid-template-columns:62px 1fr 44px;gap:13px;align-items:center}.euTopo h1{font-size:30px}.rosto{width:62px;height:62px;border-radius:21px;overflow:hidden;position:relative}.rosto img{position:absolute;left:50%;top:6px;height:70px;transform:translateX(-50%)}
+.atalho{background:var(--card);border-radius:22px;padding:14px 16px;text-align:left;min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:2px}.atalho b{font-size:16px}.atalho span{color:var(--sua);font-size:14px}
+.duelo>button{height:206px}.duelo img{height:122px;top:12px}.pessoa{text-align:left}
+.conta{padding:13px 18px}.conta .linha:last-child{font-size:15px}.conta .linha button{min-height:40px;padding:0 10px}.rsv{display:flex;align-items:center;gap:7px;flex:none}.rsv input{width:112px;text-align:right;height:46px;font-weight:600}
+.gruda{position:sticky;top:0;z-index:3;background:var(--fundo);padding:6px 0 8px}
+.fino .linha{font-size:15px;flex-wrap:wrap;gap:0 12px}.esconde{display:flex;align-items:center;gap:11px;justify-content:center;min-height:40px;color:var(--sua);font-size:15px}.esconde .chave{width:42px;height:26px}.esconde .chave i{width:20px;height:20px}
